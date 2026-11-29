@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a30">
+<meta name="description" content="مواقيت الصلاة في مدن مصر، تنبيه وقت الصلاة، اتجاه القبلة، عداد تسبيح، وأذكار الصباح والمساء.">
+<title>مواقيت الصلاة</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مواقيت الصلاة">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon-192.png" alt="" class="brand-logo">
+    <div>
+      <h1 class="brand-title">مواقيت الصلاة</h1>
+      <p class="brand-sub" id="today-line">...</p>
+    </div>
+  </div>
+  <label class="city-row">
+    <span>المدينة</span>
+    <select id="city-select" aria-label="اختر المدينة"></select>
+  </label>
+</header>
+
+<main>
+
+  <section class="card hero" id="hero">
+    <p class="hero-label" id="hero-label">الصلاة القادمة</p>
+    <h2 class="hero-name" id="hero-name">—</h2>
+    <p class="hero-count" id="hero-count">—:—:—</p>
+    <p class="hero-time" id="hero-time"></p>
+  </section>
+
+  <section class="card">
+    <h3 class="card-title">مواقيت اليوم</h3>
+    <ul class="times" id="times-list"></ul>
+    <p class="hint">المواقيت حسب الهيئة المصرية العامة للمساحة عن طريق Aladhan API. الشروق معروض للعلم فقط.</p>
+    <div class="fast-row" id="fast-row" hidden>
+      <div><span>الإمساك</span><b id="imsak">—</b></div>
+      <div><span>الإفطار</span><b id="iftar">—</b></div>
+    </div>
+  </section>
+
+  <section class="card friday" id="friday-card" hidden>
+    <h3 class="card-title">يوم الجمعة</h3>
+    <ul class="plain-list">
+      <li>الاغتسال والتطيّب ولبس أحسن الثياب.</li>
+      <li>التبكير إلى المسجد.</li>
+      <li>الإكثار من الصلاة على النبي ﷺ.</li>
+      <li>قراءة سورة الكهف.</li>
+      <li>الدعاء في آخر ساعة قبل المغرب.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3 class="card-title">تنبيه الصلاة</h3>
+    <div class="switch-row">
+      <span id="alert-label">نبّهني وقت كل صلاة</span>
+      <button type="button" class="switch" id="alert-toggle" role="switch" aria-checked="false" aria-labelledby="alert-label"><span class="switch-knob"></span></button>
+    </div>
+    <p class="hint" id="alert-hint">التنبيه بيشتغل والموقع مفتوح أو مثبّت على الشاشة الرئيسية، وبيطلع صوت وإشعار وقت كل صلاة.</p>
+    <div class="row-actions">
+      <button type="button" class="btn ghost" id="alert-test">جرّب الصوت</button>
+      <button type="button" class="btn ghost" id="notif-ask">تفعيل الإشعارات</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="card-title">اتجاه القبلة</h3>
+    <div class="qibla-box">
+      <div class="qibla-dial" id="qibla-dial" hidden>
+        <div class="qibla-ring"></div>
+        <div class="qibla-arrow" id="qibla-arrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 0 1 .4 1 1v3.1a6.98 6.98 0 0 1 5.9 6.9c0 .3 0 .7-.1 1H5.2a7 7 0 0 1-.1-1 6.98 6.98 0 0 1 5.9-6.9V3c0-.6.4-1 1-1Z" fill="currentColor" opacity=".35"/><path d="M12 5 7 17l5-2.6L17 17 12 5Z" fill="currentColor"/></svg>
+        </div>
+        <div class="qibla-kaaba">🕋</div>
+      </div>
+      <p class="qibla-text" id="qibla-text">اضغط الزر وهاتفك في اتجاه الشمال، والسهم هيشاور على القبلة.</p>
+      <div class="row-actions">
+        <button type="button" class="btn" id="qibla-btn">حدّد الاتجاه</button>
+        <button type="button" class="btn ghost" id="compass-btn" hidden>تشغيل البوصلة</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="card-title">عداد التسبيح</h3>
+    <div class="dhikr-chips" id="tasbih-phrases"></div>
+    <button type="button" class="tasbih-btn" id="tasbih-btn">
+      <span class="tasbih-count" id="tasbih-count">0</span>
+      <span class="tasbih-target" id="tasbih-target">من ٣٣</span>
+      <span class="tasbih-tap">دوس هنا</span>
+    </button>
+    <div class="tasbih-meta">
+      <span id="tasbih-today">النهارده: 0</span>
+      <button type="button" class="btn ghost" id="tasbih-reset">من الأول</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="card-title">أذكار الصباح والمساء</h3>
+    <div class="tabs">
+      <button type="button" class="tab on" id="tab-morning">الصباح</button>
+      <button type="button" class="tab" id="tab-evening">المساء</button>
+    </div>
+    <div class="adhkar-progress"><div id="adhkar-bar"></div></div>
+    <ul class="adhkar" id="adhkar-list"></ul>
+    <p class="hint">دوس على الذكر كل مرة تقوله، والعداد بينقص لوحده. النصوص من حصن المسلم.</p>
+  </section>
+
+  <section class="card">
+    <h3 class="card-title">حديث اليوم</h3>
+    <p class="hadith" id="hadith"></p>
+  </section>
+
+  <section class="card" id="install-card" hidden>
+    <h3 class="card-title">ثبّت الموقع</h3>
+    <p class="hint" id="install-hint">ثبّته على الشاشة الرئيسية عشان يفتح زي أي تطبيق ويشتغل من غير نت بعد أول زيارة.</p>
+    <div class="row-actions">
+      <button type="button" class="btn" id="install-btn">تثبيت</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>المواقيت من Aladhan API، وتُحفظ آخر نتيجة على جهازك للعمل بدون إنترنت.</p>
+  <p class="credit">صنع بواسطة المهندس هيثم البنداري</p>
+</footer>
+
+<div class="azan-banner" id="azan-banner" hidden>
+  <p class="azan-banner-t" id="azan-banner-t">حان الآن وقت الصلاة</p>
+  <button type="button" class="btn" id="azan-banner-ok">تم</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
